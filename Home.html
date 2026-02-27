@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Protected Page</title>
+</head>
+<body>
+    <h2>Welcome to the Dashboard!</h2>
+    
+    <div id="userInfo">
+        <p><strong>Username:</strong> <span id="displayUsername"></span></p>
+        <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+    </div>
+
+    <br>
+    <button id="logoutBtn">Logout</button>
+
+    <script type="module">
+        import { getCurrentUser, Logout } from './auth.js';
+
+        // 1. Check authentication state (Protect the page)
+        const currentUser = getCurrentUser();
+        
+        if (!currentUser) {
+            // If no user is logged in, redirect to login
+            alert("Unauthorized access. Please log in.");
+            window.location.href = 'Login.html';
+        } else {
+            // 2. Display the logged-in user's details
+            document.getElementById('displayUsername').textContent = currentUser.username;
+            document.getElementById('displayEmail').textContent = currentUser.email;
+        }
+
+        // 3. Handle Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            Logout();
+        });
+    </script>
+</body>
+</html>
